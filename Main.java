@@ -4,14 +4,16 @@ public class Main {
     static Scanner sc = new Scanner(System.in);
 
     //letters won't crash if ever
-    static int readInt(String prompt) {
-      
-        System.out.print(prompt);
-        try {
+    static int readInt(String prompt) 
+    {
+      System.out.print(prompt);
+      try 
+        {
             return Integer.parseInt(sc.nextLine().trim());
-        } catch (NumberFormatException e) {
-            return -1;
-        }
+        }   catch (NumberFormatException e) 
+                 {
+                    return -1;
+                 }
     }
 
     static Bike findById(Bike[] bikes, String id) {
@@ -67,10 +69,9 @@ public class Main {
     }
 
     public static void main(String[] args) {
-      
+        
         //array to display the bike display
         Bike[] bikes = {
-          
             new MountainBike("BB01", "Trek Marlin 4 Gen 3", 300),
             new MountainBike("BB02", "COGIS GT600 27.5 ", 450),
             new ElectricBike("BB03", "Fiido C11 City", 500),
@@ -80,7 +81,6 @@ public class Main {
 
         int choice;
         do {
-          
             System.out.println("\n[1] View bikes  [4] Rent  [3] Exit");
             choice = readInt("Choose: ");
 
@@ -92,8 +92,6 @@ public class Main {
                 default: System.out.println("Invalid menu choice.");
             }
         } while (choice != 0);
-
-      
     }
 
   
