@@ -4,15 +4,24 @@ import java.util.Scanner;
 public class Main {
     static Scanner sc = new Scanner(System.in);
 
+ FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
+    //letters won't crash if ever
+    static int readInt(String prompt) 
+    {
+      System.out.print(prompt);
+      try 
+        {
     // safe number input: typing letters will not crash
     static int readInt(String prompt) {
       
         System.out.print(prompt);
         try {
+        main
             return Integer.parseInt(sc.nextLine().trim());
-        } catch (NumberFormatException e) {
-            return -1;
-        }
+        }   catch (NumberFormatException e) 
+                 {
+                    return -1;
+                 }
     }
 
     static Bike findById(Bike[] bikes, String id) {
@@ -69,9 +78,12 @@ public class Main {
     }
 
     public static void main(String[] args) {
+ FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
+        
+        //array to display the bike display
       
+        main
         Bike[] bikes = {
-          
             new MountainBike("BB01", "Trek Marlin 4 Gen 3", 300),
             new MountainBike("BB02", "COGIS GT600 27.5 ", 450),
             new ElectricBike("BB03", "Fiido C11 City", 500),
@@ -81,7 +93,6 @@ public class Main {
 
         int choice;
         do {
-          
             System.out.println("\n[1] View bikes  [4] Rent  [3] Exit");
             choice = readInt("Choose: ");
 
@@ -92,9 +103,13 @@ public class Main {
                 case 3: System.out.println("Goodbye"); break;
                 default: System.out.println("Invalid menu choice.");
             }
+ FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
+        } while (choice != 0);
+      
         } while (choice != 3);
 
       
+     main
     }
 
   

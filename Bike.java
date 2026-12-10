@@ -1,4 +1,3 @@
-//the mama class
 public abstract class Bike implements Rentable {
   
     private String id;
@@ -6,8 +5,8 @@ public abstract class Bike implements Rentable {
     private double dailyRate;
     private String status;
 
-    public Bike(String id, String name, double dailyRate) {
-      
+    public Bike(String id, String name, double dailyRate)
+   {
         this.id = id;
         this.name = name;
         this.dailyRate = dailyRate;
@@ -20,7 +19,7 @@ public abstract class Bike implements Rentable {
     public String getStatus() { return status; }
     public boolean isAvailable() { return status.equals("Available"); }
 
-  //status checker
+//status checker
     public void rent(int days) { status = "Rented"; }
     public void returnItem() { status = "Available"; }
   
@@ -31,13 +30,5 @@ public abstract class Bike implements Rentable {
   
     public void displayInfo() {
         System.out.printf("%5s %18s %8.2f/day  %s%n", id, name, dailyRate, status);
-
-      
     }
-
-
-
-
-
-  
 }  
