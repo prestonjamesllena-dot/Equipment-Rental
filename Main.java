@@ -1,14 +1,22 @@
 import java.util.Scanner;
 
+// MAIN CLASS
 public class Main {
     static Scanner sc = new Scanner(System.in);
 
+ FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
     //letters won't crash if ever
     static int readInt(String prompt) 
     {
       System.out.print(prompt);
       try 
         {
+    // safe number input: typing letters will not crash
+    static int readInt(String prompt) {
+      
+        System.out.print(prompt);
+        try {
+        main
             return Integer.parseInt(sc.nextLine().trim());
         }   catch (NumberFormatException e) 
                  {
@@ -58,6 +66,7 @@ public class Main {
         double extra = bike.getExtraCharge(days);
         double total = bike.calculateFee(days);
 
+        // at least 5 records, both subclasses
         System.out.println("\n--- Rental Summary ---");
         System.out.println("Bike: " + bike.getName());
         System.out.println("Days: " + days);
@@ -69,8 +78,11 @@ public class Main {
     }
 
     public static void main(String[] args) {
+ FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
         
         //array to display the bike display
+      
+        main
         Bike[] bikes = {
             new MountainBike("BB01", "Trek Marlin 4 Gen 3", 300),
             new MountainBike("BB02", "COGIS GT600 27.5 ", 450),
@@ -91,7 +103,13 @@ public class Main {
                 case 3: System.out.println("Goodbye"); break;
                 default: System.out.println("Invalid menu choice.");
             }
+ FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
         } while (choice != 0);
+      
+        } while (choice != 3);
+
+      
+     main
     }
 
   
