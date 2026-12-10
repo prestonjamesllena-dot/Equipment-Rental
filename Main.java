@@ -1,8 +1,10 @@
 import java.util.Scanner;
 
+// MAIN CLASS
 public class Main {
     static Scanner sc = new Scanner(System.in);
 
+    // safe number input: typing letters will not crash
     static int readInt(String prompt) {
       
         System.out.print(prompt);
@@ -55,6 +57,7 @@ public class Main {
         double extra = bike.getExtraCharge(days);
         double total = bike.calculateFee(days);
 
+        // at least 5 records, both subclasses
         System.out.println("\n--- Rental Summary ---");
         System.out.println("Bike: " + bike.getName());
         System.out.println("Days: " + days);
