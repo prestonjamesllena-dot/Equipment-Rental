@@ -3,7 +3,6 @@ import java.util.Scanner;
 public class Main {
     static Scanner sc = new Scanner(System.in);
 
-    //letters won't crash if ever
     static int readInt(String prompt) {
       
         System.out.print(prompt);
@@ -68,7 +67,6 @@ public class Main {
 
     public static void main(String[] args) {
       
-        //array to display the bike display
         Bike[] bikes = {
           
             new MountainBike("BB01", "Trek Marlin 4 Gen 3", 300),
