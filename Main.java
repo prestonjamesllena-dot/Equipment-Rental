@@ -1,27 +1,29 @@
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 // MAIN CLASS
 public class Main {
     static Scanner sc = new Scanner(System.in);
 
- FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
-    //letters won't crash if ever
-    static int readInt(String prompt) 
-    {
-      System.out.print(prompt);
-      try 
-        {
-    // safe number input: typing letters will not crash
+    // reads one line; exits cleanly if input has ended
+    static String readLine() {
+        try {
+            return sc.nextLine();
+        } catch (NoSuchElementException e) {
+            System.out.println("\nNo more input. Exiting.");
+            System.exit(0);
+            return null;
+        }
+    }
+
+    // safe number input: typing letters will not crash the program
     static int readInt(String prompt) {
-      
         System.out.print(prompt);
         try {
-        main
-            return Integer.parseInt(sc.nextLine().trim());
-        }   catch (NumberFormatException e) 
-                 {
-                    return -1;
-                 }
+            return Integer.parseInt(readLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     static Bike findById(Bike[] bikes, String id) {
@@ -33,21 +35,22 @@ public class Main {
 
     static void viewBikes(Bike[] bikes) {
         System.out.println("\n--- Bike List ---");
+        System.out.printf("%-6s %-30s %-12s  %s%n", "ID", "Name", "Rate", "Status");
         for (Bike b : bikes) {
-            b.displayInfo(); 
+            b.displayInfo();
         }
     }
 
     static void rentBike(Bike[] bikes) {
         System.out.print("Enter bike ID: ");
-        String id = sc.nextLine().trim();
+        String id = readLine().trim();
         Bike bike = findById(bikes, id);
 
         if (bike == null) {
             System.out.println("Unknown bike ID.");
             return;
         }
-      
+
         if (!bike.isAvailable()) {
             System.out.println(bike.getId() + " is already rented.");
             return;
@@ -59,14 +62,13 @@ public class Main {
             return;
         }
 
-        Rentable r = bike; 
+        Rentable r = bike;
         r.rent(days);
 
         double rentalCost = bike.getDailyRate() * days;
         double extra = bike.getExtraCharge(days);
         double total = bike.calculateFee(days);
 
-        // at least 5 records, both subclasses
         System.out.println("\n--- Rental Summary ---");
         System.out.println("Bike: " + bike.getName());
         System.out.println("Days: " + days);
@@ -78,11 +80,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
- FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
-        
-        //array to display the bike display
-      
-        main
+        // array of bikes available for rent
         Bike[] bikes = {
             new MountainBike("BB01", "Trek Marlin 4 Gen 3", 300),
             new MountainBike("BB02", "COGIS GT600 27.5 ", 450),
@@ -96,22 +94,12 @@ public class Main {
             System.out.println("\n[1] View bikes  [4] Rent  [3] Exit");
             choice = readInt("Choose: ");
 
-            switch (choice) 
-            {
-                case 1: viewBikes(bikes); break;
-                case 4: rentBike(bikes); break;
-                case 3: System.out.println("Goodbye"); break;
-                default: System.out.println("Invalid menu choice.");
+            switch (choice) {
+                case 1 -> viewBikes(bikes);
+                case 4 -> rentBike(bikes);
+                case 3 -> System.out.println("Goodbye");
+                default -> System.out.println("Invalid menu choice.");
             }
- FINAL-SIMPLIFIED-CODES-(Llena-&-Larita)
-        } while (choice != 0);
-      
         } while (choice != 3);
-
-      
-     main
     }
-
-  
-  
 }
